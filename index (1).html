@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JSS Procurement Suite</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="dashboard-container">
+
+<!-- ================================
+     Dashboard Header
+================================ -->
+<header class="dashboard-header">
+
+<div class="top-bar">
+<img src="assets/images/logo.png" class="logo" alt="JSS Logo">
+<div>
+<h1>JSS Procurement Suite</h1>
+<p>Supplier & Tender Management System</p>
+</div>
+</div>
+
+<div class="user-welcome-card">
+<div class="user-avatar">
+<i class="fas fa-user"></i>
+</div>
+<div class="user-info">
+<h2>Welcome back, <span id="welcomeUser">Administrator</span></h2>
+<p>Role: <span id="welcomeRole">Administrator</span> &bull; <span id="currentDate"></span></p>
+</div>
+<button class="logout-btn" onclick="logout()">
+<i class="fas fa-sign-out-alt"></i> Logout
+</button>
+</div>
+
+</header>
+
+<!-- ================================
+     Procurement Overview
+================================ -->
+<section class="overview">
+
+<div class="section-header">
+<h3><i class="fas fa-chart-bar"></i> Procurement Overview</h3>
+<a href="#" class="view-all">View All <i class="fas fa-chevron-right"></i></a>
+</div>
+
+<div class="metrics-grid">
+
+<div class="metric-card">
+<div class="metric-icon blue"><i class="fas fa-users"></i></div>
+<div class="metric-data">
+<h2 id="supplierCount">0</h2>
+<span class="metric-title">Suppliers</span>
+<span class="metric-subtitle">Total Registered</span>
+</div>
+</div>
+
+<div class="metric-card">
+<div class="metric-icon green"><i class="fas fa-shopping-cart"></i></div>
+<div class="metric-data">
+<h2 id="orderCount">0</h2>
+<span class="metric-title">Purchase Orders</span>
+<span class="metric-subtitle">This Month</span>
+</div>
+</div>
+
+<div class="metric-card">
+<div class="metric-icon orange"><i class="fas fa-boxes"></i></div>
+<div class="metric-data">
+<h2 id="inventoryCount">0</h2>
+<span class="metric-title">Inventory Items</span>
+<span class="metric-subtitle">In Stock</span>
+</div>
+</div>
+
+<div class="metric-card">
+<div class="metric-icon purple"><i class="fas fa-file-invoice-dollar"></i></div>
+<div class="metric-data">
+<h2 id="invoiceTotal">R 0</h2>
+<span class="metric-title">Invoices Value</span>
+<span class="metric-subtitle">This Month</span>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<!-- ================================
+     Quick Access
+================================ -->
+<section class="quick-access">
+
+<div class="section-header">
+<h3><i class="fas fa-th-large"></i> Quick Access Modules</h3>
+</div>
+
+<div class="quick-access-grid">
+
+<a href="pages/catalogue.html" class="qa-card" id="catalogueCard">
+<div class="qa-icon blue"><i class="fas fa-book"></i></div>
+<div class="qa-text">
+<strong>Catalogue</strong>
+<span>Item catalogue</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+<a href="pages/users.html" class="qa-card" id="usersCard">
+<div class="qa-icon blue"><i class="fas fa-users-cog"></i></div>
+<div class="qa-text">
+<strong>User Management</strong>
+<span>Manage system users & roles</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/suppliers.html" class="qa-card" id="suppliersCard">
+<div class="qa-icon blue"><i class="fas fa-users"></i></div>
+<div class="qa-text">
+<strong>Suppliers</strong>
+<span>Manage suppliers</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/customers.html" class="qa-card" id="customersCard">
+<div class="qa-icon blue"><i class="fas fa-user-tie"></i></div>
+<div class="qa-text">
+<strong>Customers</strong>
+<span>Client directory</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/quotations.html" class="qa-card" id="quotationsCard">
+<div class="qa-icon blue"><i class="fas fa-file-alt"></i></div>
+<div class="qa-text">
+<strong>Quotations</strong>
+<span>Price quotes</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/rfqs.html" class="qa-card" id="rfqsCard">
+<div class="qa-icon blue"><i class="fas fa-file-contract"></i></div>
+<div class="qa-text">
+<strong>RFQs</strong>
+<span>Requests for quote</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/purchase-orders.html" class="qa-card" id="ordersCard">
+<div class="qa-icon blue"><i class="fas fa-shopping-cart"></i></div>
+<div class="qa-text">
+<strong>Purchase Orders</strong>
+<span>Manage orders</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/goods-received.html" class="qa-card" id="goodsCard">
+<div class="qa-icon blue"><i class="fas fa-box-open"></i></div>
+<div class="qa-text">
+<strong>Goods Received</strong>
+<span>Receive deliveries</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/inventory.html" class="qa-card" id="inventoryCard">
+<div class="qa-icon blue"><i class="fas fa-boxes"></i></div>
+<div class="qa-text">
+<strong>Inventory</strong>
+<span>Stock management</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/invoices.html" class="qa-card" id="invoicesCard">
+<div class="qa-icon blue"><i class="fas fa-file-invoice-dollar"></i></div>
+<div class="qa-text">
+<strong>Invoices</strong>
+<span>Supplier invoices</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/reports.html" class="qa-card" id="reportsCard">
+<div class="qa-icon blue"><i class="fas fa-chart-line"></i></div>
+<div class="qa-text">
+<strong>Reports</strong>
+<span>Business reports</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/ai-assistant.html" class="qa-card" id="aiCard">
+<div class="qa-icon blue"><i class="fas fa-robot"></i></div>
+<div class="qa-text">
+<strong>AI Assistant</strong>
+<span>Smart procurement</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+<a href="pages/settings.html" class="qa-card full-width" id="settingsCard"> 
+<div class="qa-icon blue"><i class="fas fa-cog"></i></div>
+<div class="qa-text">
+<strong>Settings</strong>
+<span>System settings</span>
+</div>
+<i class="fas fa-chevron-right arrow"></i>
+</a>
+
+</div>
+
+</section>
+
+<!-- ================================
+     Recent Activity
+================================ -->
+<section class="recent-activity">
+
+<div class="section-header">
+<h3><i class="fas fa-clock"></i> Recent Activity</h3>
+<a href="#" class="view-all">View All <i class="fas fa-chevron-right"></i></a>
+</div>
+
+<div class="activity-card">
+<div class="activity-item">
+<div class="activity-badge green"><i class="fas fa-check"></i></div>
+<div class="activity-details">
+<strong>PO-00042 created successfully</strong>
+<span>28 Jul 2026 &bull; 19:45</span>
+</div>
+<span class="badge-tag green">Purchase Order</span>
+</div>
+<div class="activity-item">
+<div class="activity-badge blue"><i class="fas fa-file-invoice"></i></div>
+<div class="activity-details">
+<strong>Invoice INV-00021 received</strong>
+<span>28 Jul 2026 &bull; 18:30</span>
+</div>
+<span class="badge-tag blue">Invoice</span>
+</div>
+<div class="activity-item">
+<div class="activity-badge orange"><i class="fas fa-box"></i></div>
+<div class="activity-details">
+<strong>Goods Received for PO-00041</strong>
+<span>28 Jul 2026 &bull; 17:15</span>
+</div>
+<span class="badge-tag orange">Goods Received</span>
+</div>
+<div class="activity-item">
+<div class="activity-badge purple"><i class="fas fa-user-plus"></i></div>
+<div class="activity-details">
+<strong>New supplier "ABC Supplies" added</strong>
+<span>28 Jul 2026 &bull; 16:40</span>
+</div>
+<span class="badge-tag purple">Supplier</span>
+</div>
+</div>
+
+</section>
+
+</div>
+
+<!-- ================================
+     Dashboard Script & RBAC
+================================ -->
+<script>
+const session = JSON.parse(localStorage.getItem("jssSession"));
+
+if (session) {
+    document.getElementById("welcomeUser").innerHTML = session.username;
+    document.getElementById("welcomeRole").innerHTML = session.role;
+} else {
+    window.location.href = "pages/login.html";
+}
+
+document.getElementById("currentDate").innerHTML = new Date().toLocaleString();
+
+// Load metrics data
+let suppliers = JSON.parse(localStorage.getItem("jssSuppliers")) || [];
+let orders = JSON.parse(localStorage.getItem("jssPurchaseOrders")) || [];
+let inventory = JSON.parse(localStorage.getItem("jssInventory")) || [];
+let invoices = JSON.parse(localStorage.getItem("jssInvoices")) || [];
+
+document.getElementById("supplierCount").innerHTML = suppliers.length;
+document.getElementById("orderCount").innerHTML = orders.length;
+document.getElementById("inventoryCount").innerHTML = inventory.length;
+
+let total = invoices.reduce((sum, item) => {
+    return sum + Number(item.amount || 0);
+}, 0);
+document.getElementById("invoiceTotal").innerHTML = "R " + total.toLocaleString();
+
+// --- ROLE-BASED ACCESS CONTROL (RBAC) ---
+const rolePermissions = {
+    "Administrator": ["catalogue", "suppliers", "customers", "quotations", "rfqs", "purchase-orders", "goods-received", "inventory", "invoices", "reports", "ai-assistant", "settings"],
+    "Procurement Manager": ["suppliers", "rfqs", "quotations", "purchase-orders", "reports"],
+    "Procurement Officer": ["catalogue", "suppliers", "purchase-orders", "goods-received"],
+    "Finance": ["invoices", "reports"],
+    "Viewer": [] // Dashboard only
+};
+
+if (session && session.role && rolePermissions[session.role]) {
+    const allowedPages = rolePermissions[session.role];
+    const qaCards = document.querySelectorAll(".quick-access-grid .qa-card");
+
+    qaCards.forEach(card => {
+        const href = card.getAttribute("href");
+        let isAllowed = false;
+
+        allowedPages.forEach(pageKey => {
+            if (href && href.includes(pageKey)) {
+                isAllowed = true;
+            }
+        });
+
+        if (!isAllowed && session.role !== "Administrator") {
+            card.style.display = "none";
+        }
+    });
+}
+
+function logout() {
+    localStorage.removeItem("jssSession");
+    window.location.href = "pages/login.html";
+}
+</script>
+
+</body>
+</html>
